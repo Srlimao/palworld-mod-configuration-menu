@@ -1,0 +1,14 @@
+# Node modules
+node_modules/
+
+# Local configuration environment variables
+.env
+
+# Local development mock database
+.dev_db.json
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

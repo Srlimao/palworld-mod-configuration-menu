@@ -1,0 +1,138 @@
+{
+  "AccessoryToggler": {
+    "id": "AccessoryToggler",
+    "name": "Accessory Toggler",
+    "version": "2.3.0",
+    "publishedFileId": "3764889811",
+    "entries": [
+      {
+        "date": "20 Jul @ 10:20am",
+        "changes": [
+          "Percentage-based coordinates with backward-compatible auto-migration to disk"
+        ]
+      },
+      {
+        "date": "19 Jul @ 5:17am",
+        "changes": [
+          "- Changed configuration folder for better compatibility and performance"
+        ]
+      },
+      {
+        "date": "18 Jul @ 2:29pm",
+        "changes": [
+          "- Changed config location for better support<br>- More options and fast config reload"
+        ]
+      },
+      {
+        "date": "18 Jul @ 6:38am",
+        "changes": [
+          "- Start of a major new version, now using the game internal font, better compatibility for all languages, improved quality and visuals"
+        ]
+      },
+      {
+        "date": "17 Jul @ 7:50am",
+        "changes": [
+          "- Fixed a bug when moving the toggled off item back to the slot"
+        ]
+      },
+      {
+        "date": "16 Jul @ 5:41am",
+        "changes": [
+          "- Added key remap option, recommend using the config website to change the setting for no mistakes"
+        ]
+      },
+      {
+        "date": "16 Jul @ 1:19am",
+        "changes": [
+          "- fixed a bug<br> - Architecture refactored<br> - added some more debug logs"
+        ]
+      },
+      {
+        "date": "15 Jul @ 8:27am",
+        "changes": [
+          "Improved translations and settings"
+        ]
+      },
+      {
+        "date": "15 Jul @ 6:32am",
+        "changes": [
+          "Added Translation"
+        ]
+      },
+      {
+        "date": "14 Jul @ 2:35pm",
+        "changes": [
+          "Fixed a bug with movement"
+        ]
+      }
+    ]
+  },
+  "HUDLocator": {
+    "id": "HUDLocator",
+    "name": "HUD Locator All in 1 (Cave, Effigy, Eggs, Chests, Players)",
+    "version": "2.6.0",
+    "publishedFileId": "3764265846",
+    "entries": [
+      {
+        "date": "20 Jul @ 12:17pm",
+        "changes": [
+          "HUDLocator 2.6.0: Mod menu revamp, dynamic UI scaling, global font scale setting, and removed ALT requirement for menu navigation"
+        ]
+      },
+      {
+        "date": "20 Jul @ 8:49am",
+        "changes": [
+          "Remove URL configuration query parameters from Configurator link"
+        ]
+      },
+      {
+        "date": "20 Jul @ 6:21am",
+        "changes": [
+          "Update workshop page with Simplified and Traditional Chinese localized descriptions"
+        ]
+      },
+      {
+        "date": "20 Jul @ 5:47am",
+        "changes": [
+          "⚡ Optimized tracker spatial checks to avoid C++ FVector reflection, added Note Tracker, and improved translation defaults"
+        ]
+      },
+      {
+        "date": "20 Jul @ 5:44am",
+        "changes": [
+          "- Added option to filter Chest,Junk or both"
+        ]
+      },
+      {
+        "date": "20 Jul @ 5:41am",
+        "changes": [
+          "- Added option to filter Chest,Junk or both"
+        ]
+      },
+      {
+        "date": "19 Jul @ 9:13am",
+        "changes": [
+          "- Some performance fix update with translations"
+        ]
+      },
+      {
+        "date": "19 Jul @ 7:06am",
+        "changes": [
+          "- Added option to filter Chest,Junk or both"
+        ]
+      },
+      {
+        "date": "19 Jul @ 5:17am",
+        "changes": [
+          "- Changed configuration folder for better compatibility and performance"
+        ]
+      },
+      {
+        "date": "19 Jul @ 4:22am",
+        "changes": [
+          "- Ground Loot - turned off as default"
+        ]
+      }
+    ]
+  }
+}
