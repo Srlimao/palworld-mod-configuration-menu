@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Header from './components/shared/Header/Header';
 import HUDLocatorConfig from './features/hud-locator/HUDLocatorConfig';
 import AccessoryConfig from './features/accessory-toggler/AccessoryConfig';
 
@@ -59,6 +60,7 @@ const { initialTab, hudConfig, accConfig, parseError } = parseUrlParams();
 function App() {
   const [activeMod, setActiveMod] = useState(initialTab);
   const [changelogs, setChangelogs] = useState(null);
+  const [user, setUser] = useState(null);
   const [unreadTabs, setUnreadTabs] = useState({ hudlocator: false, accessory: false });
   const [notification, setNotification] = useState(() => {
     if (parseError) {
@@ -69,6 +71,18 @@ function App() {
     }
     return null;
   });
+
+  // Fetch user auth on mount
+  useEffect(() => {
+    fetch('/api/auth/me')
+      .then(res => res.json())
+      .then(data => {
+        if (data.authenticated) {
+          setUser({ username: data.username, avatar: data.avatar });
+        }
+      })
+      .catch(err => console.error('Failed to load user:', err));
+  }, []);
 
   // Fetch changelogs on mount
   useEffect(() => {
@@ -160,10 +174,7 @@ function App() {
         </div>
       )}
 
-      <header>
-        <h1>Mod Configuration Center</h1>
-        <p>Configure Palworld Mods: HUD Locator and Accessory Toggler</p>
-      </header>
+      <Header user={user} />
 
       <div className="tabs" style={{ justifyContent: 'center', marginBottom: '2.5rem' }}>
         <button 
@@ -187,12 +198,14 @@ function App() {
           <HUDLocatorConfig 
             initialConfig={hudConfig} 
             changelogData={changelogs?.HUDLocator} 
+            user={user}
           />
         )}
         {activeMod === 'accessory' && (
           <AccessoryConfig 
             initialConfig={accConfig} 
             changelogData={changelogs?.AccessoryToggler} 
+            user={user}
           />
         )}
       </div>

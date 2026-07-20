@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { readFileAsJson } from '../../components/shared/utils/configParsers';
 import DownloadCard from '../../components/shared/DownloadCard/DownloadCard';
 import ChangelogView from '../changelog/ChangelogView';
 import GeneralTab from './components/GeneralTab';
@@ -9,7 +8,7 @@ import styles from './styles/accessory.module.css';
 import { DEFAULT_CONFIG, normalizeConfig } from './utils/accessoryConfigHelpers';
 import schemaData from './AccessoryToggler.schema.json';
 
-export default function AccessoryConfig({ initialConfig, changelogData }) {
+export default function AccessoryConfig({ initialConfig, changelogData, user }) {
   const [config, setConfig] = useState(() => {
     if (initialConfig) {
       return normalizeConfig(initialConfig);
@@ -17,9 +16,6 @@ export default function AccessoryConfig({ initialConfig, changelogData }) {
     return DEFAULT_CONFIG;
   });
   const [subTab, setSubTab] = useState('General');
-  const [isDragging, setIsDragging] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [toastPos, setToastPos] = useState(null);
   const [showChangelog, setShowChangelog] = useState(false);
   const [hasUpdateAlert, setHasUpdateAlert] = useState(false);
 
@@ -30,6 +26,19 @@ export default function AccessoryConfig({ initialConfig, changelogData }) {
     }
   }, [changelogData]);
 
+  useEffect(() => {
+    if (user) {
+      fetch('/api/config/getMyConfig?mod=AccessoryToggler')
+        .then(res => res.json())
+        .then(data => {
+          if (!data.error) {
+            setConfig(normalizeConfig(data));
+          }
+        })
+        .catch(err => console.error("Failed to load config from server:", err));
+    }
+  }, [user]);
+
   const openChangelog = () => {
     setShowChangelog(true);
     if (hasUpdateAlert && changelogData?.version) {
@@ -38,28 +47,22 @@ export default function AccessoryConfig({ initialConfig, changelogData }) {
     }
   };
 
-  const handleCopyPath = (e) => {
-    navigator.clipboard.writeText("%localappdata%\\Pal\\Saved\\Mods\\AccessoryToggler");
-    setCopied(true);
-    setToastPos({ x: e.clientX, y: e.clientY });
-    setTimeout(() => {
-      setCopied(false);
-      setToastPos(null);
-    }, 1500);
-  };
-
-  const handleFileUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    processFile(file);
-  };
-
-  const processFile = async (file) => {
+  const saveToCloud = async () => {
     try {
-      const json = await readFileAsJson(file);
-      setConfig(normalizeConfig(json));
+      const res = await fetch('/api/config/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mod: 'AccessoryToggler', config })
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert('Configuration saved to cloud successfully!');
+      } else {
+        alert('Failed to save configuration: ' + (data.error || 'Unknown error'));
+      }
     } catch (err) {
-      alert(err.message);
+      console.error(err);
+      alert('Network error when trying to save configuration.');
     }
   };
 
@@ -102,33 +105,13 @@ export default function AccessoryConfig({ initialConfig, changelogData }) {
           </div>
         </div>
 
-        <div className={styles.pathCopyContainer} onClick={handleCopyPath} title="Click to copy path" style={{ marginBottom: '1rem' }}>
-          <span className={styles.pathText}>
-            %localappdata%\Pal\Saved\Mods\AccessoryToggler
-          </span>
-          <span className={styles.copyLabel}>Copy Path</span>
-          <span className={styles.copyIconWrapper}>
-            {copied ? '✅' : '📋'}
-          </span>
-        </div>
-
-        <div 
-          className={`${styles.dropZone} ${isDragging ? styles.dragover : ''}`} 
-          onClick={() => document.getElementById('acc-file-input').click()} 
-          onDragOver={e => { e.preventDefault(); setIsDragging(true); }} 
-          onDragLeave={e => { e.preventDefault(); setIsDragging(false); }} 
-          onDrop={e => {
-            e.preventDefault();
-            setIsDragging(false);
-            const file = e.dataTransfer.files[0];
-            if (file) processFile(file);
-          }}
-        >
-          <input type="file" id="acc-file-input" accept=".json" style={{ display: 'none' }} onChange={handleFileUpload} />
-          <div className={styles.dropZoneText}>
-            Drag & drop your <strong>config.json</strong> here or <strong>Click to Browse</strong>
+        {!user && (
+          <div className={styles.dropZone} style={{ cursor: 'default' }}>
+            <div className={styles.dropZoneText}>
+              Please <strong>Login with Steam</strong> above to manage your configuration.
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Master Enabled above tabs */}
         <div className={styles.formRow} style={{ marginBottom: '0.85rem' }}>
@@ -187,22 +170,11 @@ export default function AccessoryConfig({ initialConfig, changelogData }) {
         <AccessoryPreview config={config} updateConfig={updateConfig} />
         
         <DownloadCard 
-          config={config}
-          copied={copied}
-          handleCopyPath={handleCopyPath}
-          modName="AccessoryToggler"
           styles={styles}
+          user={user}
+          onSave={saveToCloud}
         />
       </div>
-
-      {toastPos && (
-        <div 
-          className={styles.cursorToast} 
-          style={{ left: toastPos.x + 12, top: toastPos.y - 12 }}
-        >
-          Path copied!
-        </div>
-      )}
 
       <ChangelogView 
         changelogData={changelogData} 
