@@ -207,6 +207,7 @@ export default function SectionTab({ activeTab, config, updateSectionConfig, upd
                                 onClick={() => {
                                   updateSectionConfig('Loot', 'Filters', sectionData.Filters.filter((_, i) => i !== index));
                                 }}
+                                aria-label={`Remove filter ${filter}`}
                               >
                                 &times;
                               </button>

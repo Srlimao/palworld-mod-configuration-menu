@@ -167,7 +167,7 @@ function App() {
               </span>
               <span>{notification.message}</span>
             </div>
-            <button className="toast-close" onClick={() => setNotification(null)}>
+            <button className="toast-close" onClick={() => setNotification(null)} aria-label="Close notification">
               &times;
             </button>
           </div>

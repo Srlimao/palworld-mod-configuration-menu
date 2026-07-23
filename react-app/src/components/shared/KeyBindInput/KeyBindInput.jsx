@@ -50,6 +50,7 @@ export default function KeyBindInput({ value, onChange }) {
           className={`${styles.btnRecord} ${isListening ? styles.listening : ''}`}
           onClick={() => { setIsListening(!isListening); setIsOpen(false); }}
           title="Press to capture keystroke"
+          aria-label={isListening ? 'Cancel capturing keystroke' : 'Record keystroke'}
         >
           {isListening ? 'Press Key...' : '⌨️'}
         </button>
