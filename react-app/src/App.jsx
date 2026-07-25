@@ -199,6 +199,7 @@ function App() {
             initialConfig={hudConfig} 
             changelogData={changelogs?.HUDLocator} 
             user={user}
+            onShowToast={(type, message) => setNotification({ type, message })}
           />
         )}
         {activeMod === 'accessory' && (
@@ -206,6 +207,7 @@ function App() {
             initialConfig={accConfig} 
             changelogData={changelogs?.AccessoryToggler} 
             user={user}
+            onShowToast={(type, message) => setNotification({ type, message })}
           />
         )}
       </div>
