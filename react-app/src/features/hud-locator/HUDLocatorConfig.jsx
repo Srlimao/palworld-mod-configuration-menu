@@ -7,7 +7,7 @@ import ChangelogView from '../changelog/ChangelogView';
 import styles from './styles/hud.module.css';
 import { DEFAULT_CONFIG, normalizeConfig } from './utils/hudConfigHelpers';
 import schemaData from './utils/HUDLocator.schema.json';
-export default function HUDLocatorConfig({ initialConfig, changelogData, user }) {
+export default function HUDLocatorConfig({ initialConfig, changelogData, user, onShowToast }) {
   const [config, setConfig] = useState(() => {
     if (initialConfig && (initialConfig.Global || initialConfig.Players || initialConfig.Relics)) {
       return normalizeConfig(initialConfig);
@@ -17,6 +17,7 @@ export default function HUDLocatorConfig({ initialConfig, changelogData, user })
   const [activeTab, setActiveTab] = useState('Global');
   const [showChangelog, setShowChangelog] = useState(false);
   const [hasUpdateAlert, setHasUpdateAlert] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     if (changelogData?.version) {
@@ -53,6 +54,7 @@ export default function HUDLocatorConfig({ initialConfig, changelogData, user })
   };
 
   const saveToCloud = async () => {
+    setIsSaving(true);
     try {
       const res = await fetch('/api/config/save', {
         method: 'POST',
@@ -61,13 +63,15 @@ export default function HUDLocatorConfig({ initialConfig, changelogData, user })
       });
       const data = await res.json();
       if (data.success) {
-        alert('Configuration saved to cloud successfully!');
+        onShowToast?.('success', 'Configuration saved to cloud successfully!');
       } else {
-        alert('Failed to save configuration: ' + (data.error || 'Unknown error'));
+        onShowToast?.('error', 'Failed to save configuration: ' + (data.error || 'Unknown error'));
       }
     } catch (err) {
       console.error(err);
-      alert('Network error when trying to save configuration.');
+      onShowToast?.('error', 'Network error when trying to save configuration.');
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -184,6 +188,7 @@ export default function HUDLocatorConfig({ initialConfig, changelogData, user })
           styles={styles}
           user={user}
           onSave={saveToCloud}
+          isSaving={isSaving}
         />
       </div>
 
