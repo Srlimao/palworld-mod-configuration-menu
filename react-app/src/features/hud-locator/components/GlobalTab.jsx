@@ -11,9 +11,18 @@ export default function GlobalTab({ config, updateSectionConfig }) {
         <div 
           className={`${styles.formGroup} ${styles.checkboxGroup}`} 
           onClick={() => updateSectionConfig('Global', 'Enabled', !config.Global.Enabled)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              updateSectionConfig('Global', 'Enabled', !config.Global.Enabled);
+            }
+          }}
           title={globalProps.Enabled?.description}
+          role="checkbox"
+          aria-checked={config.Global.Enabled}
+          tabIndex={0}
         >
-          <input type="checkbox" checked={config.Global.Enabled} readOnly />
+          <input type="checkbox" checked={config.Global.Enabled} tabIndex={-1} readOnly />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <span className={styles.checkboxText}>Master Enabled</span>
             {globalProps.Enabled?.description && (
@@ -26,9 +35,18 @@ export default function GlobalTab({ config, updateSectionConfig }) {
         <div 
           className={`${styles.formGroup} ${styles.checkboxGroup}`} 
           onClick={() => updateSectionConfig('Global', 'Debug', !config.Global.Debug)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              updateSectionConfig('Global', 'Debug', !config.Global.Debug);
+            }
+          }}
           title={globalProps.Debug?.description}
+          role="checkbox"
+          aria-checked={config.Global.Debug || false}
+          tabIndex={0}
         >
-          <input type="checkbox" checked={config.Global.Debug || false} readOnly />
+          <input type="checkbox" checked={config.Global.Debug || false} tabIndex={-1} readOnly />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <span className={styles.checkboxText}>Debug Mode</span>
             {globalProps.Debug?.description && (

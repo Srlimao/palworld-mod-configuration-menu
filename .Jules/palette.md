@@ -1,0 +1,3 @@
+## 2026-07-27 - [Accessible Custom Checkboxes]
+**Learning:** Custom UI elements like '.checkboxGroup' that act as checkboxes must be manually configured for keyboard accessibility in React. Even when an internal '<input type="checkbox">' exists, if the outer 'div' is the main click target, it prevents standard keyboard interaction without dedicated 'tabIndex={0}', 'role="checkbox"', and 'onKeyDown' handlers.
+**Action:** Always ensure that custom interactive div/span elements representing standard form controls manually reproduce native keyboard behavior (Space/Enter) and use ':focus-visible' to visually indicate focus state.

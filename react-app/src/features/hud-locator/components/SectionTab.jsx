@@ -42,10 +42,19 @@ export default function SectionTab({ activeTab, config, updateSectionConfig, upd
           <div 
             className={`${styles.formGroup} ${styles.checkboxGroup}`} 
             onClick={() => updateSectionConfig(activeTab, 'Enabled', !sectionData.Enabled)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                updateSectionConfig(activeTab, 'Enabled', !sectionData.Enabled);
+              }
+            }}
             title={properties.Enabled.description}
             style={{ width: '100%', marginBottom: 0 }}
+            role="checkbox"
+            aria-checked={sectionData.Enabled}
+            tabIndex={0}
           >
-            <input type="checkbox" checked={sectionData.Enabled} readOnly />
+            <input type="checkbox" checked={sectionData.Enabled} tabIndex={-1} readOnly />
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span className={styles.checkboxText}>
                 {activeTab === 'Players' ? 'Track Players' : activeTab === 'Loot' ? 'Show Ground Loot' : activeTab === 'Notes' ? 'Show Notes' : `Show ${activeTab}`}
@@ -231,10 +240,19 @@ export default function SectionTab({ activeTab, config, updateSectionConfig, upd
                   <div 
                     className={`${styles.formGroup} ${styles.checkboxGroup}`} 
                     onClick={() => updateStyleConfig(activeTab, 'DrawBox', !sectionData.Style.DrawBox)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        updateStyleConfig(activeTab, 'DrawBox', !sectionData.Style.DrawBox);
+                      }
+                    }}
                     title={styleProps.DrawBox.description}
                     style={{ width: '100%' }}
+                    role="checkbox"
+                    aria-checked={sectionData.Style.DrawBox}
+                    tabIndex={0}
                   >
-                    <input type="checkbox" checked={sectionData.Style.DrawBox} readOnly />
+                    <input type="checkbox" checked={sectionData.Style.DrawBox} tabIndex={-1} readOnly />
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                       <span className={styles.checkboxText}>Draw Background Box</span>
                       {styleProps.DrawBox.description && (

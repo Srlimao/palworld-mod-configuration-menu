@@ -10,8 +10,17 @@ export default function GeneralTab({ config, updateConfig, updateKeyBind, schema
           <div 
             className={`${styles.formGroup} ${styles.checkboxGroup}`} 
             onClick={() => updateConfig('Debug', !config.Debug)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                updateConfig('Debug', !config.Debug);
+              }
+            }}
+            role="checkbox"
+            aria-checked={config.Debug}
+            tabIndex={0}
           >
-            <input type="checkbox" checked={config.Debug} readOnly />
+            <input type="checkbox" checked={config.Debug} tabIndex={-1} readOnly />
             <span className={styles.checkboxText}>Debug Mode</span>
           </div>
         )}
