@@ -7,13 +7,12 @@ export default function GeneralTab({ config, updateConfig, updateKeyBind, schema
       {/* General Settings */}
       <div className={styles.formRow}>
         {schemaProperties.Debug && (
-          <div 
+          <label
             className={`${styles.formGroup} ${styles.checkboxGroup}`} 
-            onClick={() => updateConfig('Debug', !config.Debug)}
           >
-            <input type="checkbox" checked={config.Debug} readOnly />
+            <input type="checkbox" checked={config.Debug} onChange={() => updateConfig('Debug', !config.Debug)} />
             <span className={styles.checkboxText}>Debug Mode</span>
-          </div>
+          </label>
         )}
         {schemaProperties.Language && (
           <div className={styles.formGroup}>

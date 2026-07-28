@@ -120,14 +120,13 @@ export default function AccessoryConfig({ initialConfig, changelogData, user, on
         {/* Master Enabled above tabs */}
         <div className={styles.formRow} style={{ marginBottom: '0.85rem' }}>
           {schemaProperties.Enabled && (
-            <div 
+            <label
               className={`${styles.formGroup} ${styles.checkboxGroup}`} 
-              onClick={() => updateConfig('Enabled', !config.Enabled)}
               style={{ width: '100%', marginBottom: 0 }}
             >
-              <input type="checkbox" checked={config.Enabled} readOnly />
+              <input type="checkbox" checked={config.Enabled} onChange={() => updateConfig('Enabled', !config.Enabled)} />
               <span className={styles.checkboxText}>Master Enabled</span>
-            </div>
+            </label>
           )}
         </div>
 

@@ -39,13 +39,12 @@ export default function SectionTab({ activeTab, config, updateSectionConfig, upd
     <>
       <div className={styles.formRow} style={{ marginBottom: '0.85rem' }}>
         {properties.Enabled && (
-          <div 
+          <label
             className={`${styles.formGroup} ${styles.checkboxGroup}`} 
-            onClick={() => updateSectionConfig(activeTab, 'Enabled', !sectionData.Enabled)}
             title={properties.Enabled.description}
             style={{ width: '100%', marginBottom: 0 }}
           >
-            <input type="checkbox" checked={sectionData.Enabled} readOnly />
+            <input type="checkbox" checked={sectionData.Enabled} onChange={() => updateSectionConfig(activeTab, 'Enabled', !sectionData.Enabled)} />
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span className={styles.checkboxText}>
                 {activeTab === 'Players' ? 'Track Players' : activeTab === 'Loot' ? 'Show Ground Loot' : activeTab === 'Notes' ? 'Show Notes' : `Show ${activeTab}`}
@@ -56,7 +55,7 @@ export default function SectionTab({ activeTab, config, updateSectionConfig, upd
                 </span>
               )}
             </div>
-          </div>
+          </label>
         )}
         
         {activeTab === 'Eggs' && properties.Filter && (
@@ -228,13 +227,12 @@ export default function SectionTab({ activeTab, config, updateSectionConfig, upd
             <>
               <div className={styles.formRow}>
                 {styleProps.DrawBox && (
-                  <div 
+                  <label
                     className={`${styles.formGroup} ${styles.checkboxGroup}`} 
-                    onClick={() => updateStyleConfig(activeTab, 'DrawBox', !sectionData.Style.DrawBox)}
                     title={styleProps.DrawBox.description}
                     style={{ width: '100%' }}
                   >
-                    <input type="checkbox" checked={sectionData.Style.DrawBox} readOnly />
+                    <input type="checkbox" checked={sectionData.Style.DrawBox} onChange={() => updateStyleConfig(activeTab, 'DrawBox', !sectionData.Style.DrawBox)} />
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                       <span className={styles.checkboxText}>Draw Background Box</span>
                       {styleProps.DrawBox.description && (
@@ -243,7 +241,7 @@ export default function SectionTab({ activeTab, config, updateSectionConfig, upd
                         </span>
                       )}
                     </div>
-                  </div>
+                  </label>
                 )}
 
                 {styleProps.TextOffsetZ && (
