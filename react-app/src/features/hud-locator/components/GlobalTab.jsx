@@ -8,12 +8,11 @@ export default function GlobalTab({ config, updateSectionConfig }) {
   return (
     <>
       <div className={styles.formRow}>
-        <div 
+        <label
           className={`${styles.formGroup} ${styles.checkboxGroup}`} 
-          onClick={() => updateSectionConfig('Global', 'Enabled', !config.Global.Enabled)}
           title={globalProps.Enabled?.description}
         >
-          <input type="checkbox" checked={config.Global.Enabled} readOnly />
+          <input type="checkbox" checked={config.Global.Enabled} onChange={() => updateSectionConfig('Global', 'Enabled', !config.Global.Enabled)} />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <span className={styles.checkboxText}>Master Enabled</span>
             {globalProps.Enabled?.description && (
@@ -22,13 +21,12 @@ export default function GlobalTab({ config, updateSectionConfig }) {
               </span>
             )}
           </div>
-        </div>
-        <div 
+        </label>
+        <label
           className={`${styles.formGroup} ${styles.checkboxGroup}`} 
-          onClick={() => updateSectionConfig('Global', 'Debug', !config.Global.Debug)}
           title={globalProps.Debug?.description}
         >
-          <input type="checkbox" checked={config.Global.Debug || false} readOnly />
+          <input type="checkbox" checked={config.Global.Debug || false} onChange={() => updateSectionConfig('Global', 'Debug', !config.Global.Debug)} />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <span className={styles.checkboxText}>Debug Mode</span>
             {globalProps.Debug?.description && (
@@ -37,7 +35,7 @@ export default function GlobalTab({ config, updateSectionConfig }) {
               </span>
             )}
           </div>
-        </div>
+        </label>
       </div>
       <div className={styles.formRow}>
         <div className={styles.formGroup}>
