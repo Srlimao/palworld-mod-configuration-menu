@@ -54,7 +54,22 @@ export default function KeyBindInput({ value, onChange }) {
         >
           {isListening ? 'Press Key...' : '⌨️'}
         </button>
-        <div className={styles.select} onClick={() => { setIsOpen(!isOpen); setIsListening(false); setSearch(''); }}>
+        <div
+          className={styles.select}
+          role="button"
+          tabIndex={0}
+          onClick={() => { setIsOpen(!isOpen); setIsListening(false); setSearch(''); }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setIsOpen(!isOpen);
+              setIsListening(false);
+              setSearch('');
+            }
+          }}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+        >
           <span className="keybind-value">{value || 'Select Key...'}</span>
           <span className="keybind-arrow">▼</span>
         </div>
@@ -70,12 +85,22 @@ export default function KeyBindInput({ value, onChange }) {
             onChange={(e) => setSearch(e.target.value)}
             autoFocus
           />
-          <div className={styles.list}>
+          <div className={styles.list} role="listbox">
             {filteredKeys.length > 0 ? filteredKeys.map(k => (
               <div 
                 key={k} 
+                role="option"
+                aria-selected={k === value}
+                tabIndex={0}
                 className={`${styles.item} ${k === value ? styles.selected : ''}`}
                 onClick={() => { onChange(k); setIsOpen(false); }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onChange(k);
+                    setIsOpen(false);
+                  }
+                }}
               >
                 {k}
               </div>
