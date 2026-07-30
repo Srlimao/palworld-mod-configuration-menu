@@ -1,6 +1,21 @@
+import { useEffect } from 'react';
 import styles from './styles/changelog.module.css';
 
 export default function ChangelogView({ changelogData, isOpen, onClose }) {
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      const handleEsc = (e) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', handleEsc);
+      return () => {
+        document.body.style.overflow = 'auto';
+        window.removeEventListener('keydown', handleEsc);
+      };
+    }
+  }, [isOpen, onClose]);
+
   if (!isOpen || !changelogData) {
     return null;
   }
@@ -17,9 +32,15 @@ export default function ChangelogView({ changelogData, isOpen, onClose }) {
 
   return (
     <div className={styles.modalOverlay} onClick={onClose}>
-      <div className={styles.modalCtn} onClick={(e) => e.stopPropagation()}>
+      <div
+        className={styles.modalCtn}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="changelog-title"
+      >
         <div className={styles.header}>
-          <div className={styles.title}>
+          <div className={styles.title} id="changelog-title">
             <span>📜 Version History</span>
             <span className={styles.versionBadge}>v{version}</span>
           </div>
