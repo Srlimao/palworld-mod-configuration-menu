@@ -54,9 +54,24 @@ export default function KeyBindInput({ value, onChange }) {
         >
           {isListening ? 'Press Key...' : '⌨️'}
         </button>
-        <div className={styles.select} onClick={() => { setIsOpen(!isOpen); setIsListening(false); setSearch(''); }}>
+        <div
+          className={styles.select}
+          onClick={() => { setIsOpen(!isOpen); setIsListening(false); setSearch(''); }}
+          role="combobox"
+          aria-expanded={isOpen}
+          aria-haspopup="listbox"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setIsOpen(!isOpen);
+              setIsListening(false);
+              setSearch('');
+            }
+          }}
+        >
           <span className="keybind-value">{value || 'Select Key...'}</span>
-          <span className="keybind-arrow">▼</span>
+          <span className="keybind-arrow" aria-hidden="true">▼</span>
         </div>
       </div>
       
@@ -69,18 +84,31 @@ export default function KeyBindInput({ value, onChange }) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             autoFocus
+            aria-label="Search key"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                e.preventDefault();
+                setIsOpen(false);
+                if (containerRef.current) {
+                  const trigger = containerRef.current.querySelector('[role="combobox"]');
+                  if (trigger) trigger.focus();
+                }
+              }
+            }}
           />
-          <div className={styles.list}>
+          <div className={styles.list} role="listbox">
             {filteredKeys.length > 0 ? filteredKeys.map(k => (
               <div 
                 key={k} 
                 className={`${styles.item} ${k === value ? styles.selected : ''}`}
                 onClick={() => { onChange(k); setIsOpen(false); }}
+                role="option"
+                aria-selected={k === value}
               >
                 {k}
               </div>
             )) : (
-              <div className={styles.noResults}>No matches</div>
+              <div className={styles.noResults} role="option" aria-disabled="true">No matches</div>
             )}
           </div>
         </div>
