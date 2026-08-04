@@ -23,9 +23,10 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   transition: all 0.3s;
+  outline: none;
 }
 
-.select:hover {
+.select:hover, .select:focus-visible {
   border-color: rgba(56, 189, 248, 0.5);
   box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
   background: rgba(15, 23, 42, 0.55);
@@ -115,9 +116,10 @@
   font-size: 0.9em;
   color: var(--text-sub);
   transition: all 0.2s;
+  outline: none;
 }
 
-.item:hover, .item.selected {
+.item:hover, .item:focus-visible, .item.selected {
   background: rgba(56, 189, 248, 0.25);
   color: var(--text-main);
   padding-left: 1.15rem;
