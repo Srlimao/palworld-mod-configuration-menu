@@ -47,17 +47,25 @@ export default function KeyBindInput({ value, onChange }) {
     <div className={styles.wrapper} ref={containerRef}>
       <div className={styles.inputGroup}>
         <button 
+          type="button"
           className={`${styles.btnRecord} ${isListening ? styles.listening : ''}`}
           onClick={() => { setIsListening(!isListening); setIsOpen(false); }}
           title="Press to capture keystroke"
           aria-label={isListening ? 'Cancel capturing keystroke' : 'Record keystroke'}
+          aria-pressed={isListening}
         >
           {isListening ? 'Press Key...' : '⌨️'}
         </button>
-        <div className={styles.select} onClick={() => { setIsOpen(!isOpen); setIsListening(false); setSearch(''); }}>
+        <button
+          type="button"
+          className={styles.select}
+          onClick={() => { setIsOpen(!isOpen); setIsListening(false); setSearch(''); }}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+        >
           <span className="keybind-value">{value || 'Select Key...'}</span>
           <span className="keybind-arrow">▼</span>
-        </div>
+        </button>
       </div>
       
       {isOpen && (
@@ -66,14 +74,17 @@ export default function KeyBindInput({ value, onChange }) {
             type="text" 
             className={styles.search} 
             placeholder="Search key..." 
+            aria-label="Search key bindings"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             autoFocus
           />
-          <div className={styles.list}>
+          <div className={styles.list} role="listbox">
             {filteredKeys.length > 0 ? filteredKeys.map(k => (
               <div 
                 key={k} 
+                role="option"
+                aria-selected={k === value}
                 className={`${styles.item} ${k === value ? styles.selected : ''}`}
                 onClick={() => { onChange(k); setIsOpen(false); }}
               >
